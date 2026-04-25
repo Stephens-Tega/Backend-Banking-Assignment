@@ -1,0 +1,23 @@
+$kind: http-request
+name: My Transactions
+method: GET
+url: "{{baseUrl}}/api/accounts/:accountNumber/balance"
+pathVariables:
+  accountNumber: ""
+order: 9000
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Transactions list is present", function () {
+        var jsonData = pm.response.json();
+        pm.expect(jsonData).to.be.an('object');
+      });
+      pm.test("Response time is acceptable", function () {
+        pm.expect(pm.response.responseTime).to.be.below(5000);
+      });
+    language: text/javascript

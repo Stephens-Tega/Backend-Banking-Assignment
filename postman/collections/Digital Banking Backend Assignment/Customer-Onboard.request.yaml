@@ -1,0 +1,35 @@
+$kind: http-request
+name: Customer Onboard
+method: POST
+url: '{{baseUrl}}/api/customers/onboard'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "email": "ada@example.com",
+      "phone": "08012345678",
+      "dob": "1990-01-01",
+      "password": "password123",
+      "kycType": "BVN",
+      "kycId": "12345678901"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 201 Created", function () {
+        pm.response.to.have.status(201);
+      });
+      pm.test("Response has customer data", function () {
+        var jsonData = pm.response.json();
+        pm.expect(jsonData).to.be.an('object');
+      });
+      pm.test("Response time is acceptable", function () {
+        pm.expect(pm.response.responseTime).to.be.below(5000);
+      });

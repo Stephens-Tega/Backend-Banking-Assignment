@@ -1,0 +1,12 @@
+$kind: collection
+name: Digital Banking Backend Assignment
+description: Collection for onboarding, authentication, accounts, transfers, and transaction history.
+variables:
+  - key: baseUrl
+    value: 'http://localhost:3000'
+  - key: token
+    value: ''
+  - key: accountNumber
+    value: ''
+  - key: reference
+    value: ''
